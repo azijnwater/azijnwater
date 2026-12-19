@@ -47,14 +47,21 @@ NOW = dt.datetime.now(dt.timezone.utc)
 YEAR_AGO = (NOW - dt.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def fetch(url, data=None, headers=None, raw=False):
+def fetch(url, data=None, headers=None, raw=False, auth=True):
     hdrs = {"User-Agent": "profile-readme", **(headers or {})}
-    if AUTH and url.startswith("https://api.github.com"):
+    if auth and AUTH and url.startswith("https://api.github.com"):
         hdrs["Authorization"] = f"bearer {AUTH}"
     req = urllib.request.Request(url, data=data, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        body = r.read().decode()
-        return (body, r.headers) if raw else body
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body = r.read().decode()
+            return (body, r.headers) if raw else body
+    except urllib.error.HTTPError as e:
+        # The workflow's built-in token is refused on some public endpoints
+        # (stargazers, for one); those work anonymously.
+        if e.code == 403 and auth and AUTH and not TOKEN:
+            return fetch(url, data, headers, raw, auth=False)
+        raise
 
 
 def api(path, headers=None):
