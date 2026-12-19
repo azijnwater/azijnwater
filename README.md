@@ -1,16 +1,20 @@
-## Hi there 👋
+<p><img src="assets/banner-left.svg" width="70%" alt="Alice Vanderhoeven, pronounced /aːˈlis vɑndərˈɦufən/"><a href="https://alicevh.systems"><img src="assets/banner-eclipse.svg" width="30%" alt="The eclipse. Click to open it on alicevh.systems"></a></p>
 
-<!--
-**azijnwater/azijnwater** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<a href="https://alicevh.systems"><img src="assets/btn-site.svg" height="28" alt="alicevh.systems"></a>
 
-Here are some ideas to get you started:
+<img src="assets/stats.svg" width="100%" alt="Contribution stats">
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Things I've made
+
+**[Voimathor](https://github.com/azijnwater/Voimathor)** · `Kotlin` · 7 stars<br>
+One app for the AYN Thor: power, sleep, stick lights, instant replay and the bottom-screen panel.
+
+**[Norilight](https://github.com/Nori-Oppi/Norilight)** · `C++` · 1 star<br>
+The cutest Moonlight client ε(　꜆´ω`)꜆ for desktop users and gamers alike.
+
+**[Norishine](https://github.com/Nori-Oppi/Norishine)** · `C++`<br>
+The cutest way to stream your PC ε(　꜆´ω`)꜆ for desktop users and gamers alike.
+
+Most of my work is private, so this list is short.
+
+https://github.com/user-attachments/assets/47729d8f-a83a-47ad-82c5-0e39eb6a8f97
