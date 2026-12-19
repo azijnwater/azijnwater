@@ -121,16 +121,36 @@ def pull_requests():
     return api(f"search/issues?q={q}&per_page=1")["total_count"]
 
 
+STAR_CACHE = OUT / "assets" / "stars.json"
+
+
 def star_dates(repo_list):
-    dates = []
+    """Star dates across repos. Listing stargazers needs a personal token, so dates
+    are cached in assets/stars.json; without a token, cached dates are reused and
+    any new stars are dated today."""
+    try:
+        cache = json.loads(STAR_CACHE.read_text())
+    except (OSError, ValueError):
+        cache = {}
+    today = NOW.date().isoformat()
     for r in repo_list:
-        if r["fork"] or not r["stargazers_count"]:
+        if r["fork"]:
             continue
-        stars = api_all(
-            f"repos/{r['full_name']}/stargazers?per_page=100", headers={"Accept": "application/vnd.github.star+json"}
-        )
-        dates += [dt.date.fromisoformat(s["starred_at"][:10]) for s in stars]
-    return sorted(dates)
+        name, count = r["full_name"], r["stargazers_count"]
+        if not count:
+            cache.pop(name, None)
+            continue
+        try:
+            stars = api_all(f"repos/{name}/stargazers?per_page=100",
+                            headers={"Accept": "application/vnd.github.star+json"})
+            cache[name] = sorted(s["starred_at"][:10] for s in stars)
+        except urllib.error.HTTPError as e:
+            if e.code not in (401, 403):
+                raise
+            known = sorted(cache.get(name, []))[:count]
+            cache[name] = known + [today] * (count - len(known))
+    STAR_CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True) + "\n")
+    return sorted(dt.date.fromisoformat(d) for dates in cache.values() for d in dates)
 
 
 def gather():
