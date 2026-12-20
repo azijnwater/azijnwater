@@ -6,8 +6,8 @@
 
 ### Things I've made
 
-**[Voimathor](https://github.com/azijnwater/Voimathor)** · `Kotlin` · 7 stars<br>
-One app for the AYN Thor: power, sleep, stick lights, instant replay and the bottom-screen panel.
+**[Voimathor](https://github.com/azijnwater/Voimathor)** · `Kotlin` · 9 stars<br>
+Voimathor is one app for the AYN Thor: power, fan, sleep, stick lights, instant replay and the bottom-screen panel.
 
 **[Norilight](https://github.com/Nori-Oppi/Norilight)** · `C++` · 1 star<br>
 The cutest Moonlight client ε(　꜆´ω`)꜆ for desktop users and gamers alike.
