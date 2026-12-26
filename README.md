@@ -6,7 +6,7 @@
 
 ### Things I've made
 
-**[Voimathor](https://github.com/azijnwater/Voimathor)** · `Kotlin` · 15 stars<br>
+**[Voimathor](https://github.com/azijnwater/Voimathor)** · `Kotlin` · 16 stars<br>
 Voimathor is one app for the AYN Thor: power, fan, sleep, stick lights, instant replay and the bottom-screen panel.
 
 **[Norilight](https://github.com/Nori-Oppi/Norilight)** · `C++` · 1 star<br>
