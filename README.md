@@ -1,7 +1,3 @@
-<p><img src="assets/banner-left.svg" width="70%" alt="Alice Vanderhoeven, pronounced /aːˈlis vɑndərˈɦufən/"><a href="https://alicevh.systems"><img src="assets/banner-eclipse.svg" width="30%" alt="The eclipse. Click to open it on alicevh.systems"></a></p>
-
-<a href="https://alicevh.systems"><img src="assets/btn-site.svg" height="28" alt="alicevh.systems"></a>
-
 <img src="assets/stats.svg" width="100%" alt="Contribution stats">
 
 ### Things I've made
